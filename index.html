@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎉</title>
+<style>
+body {
+  margin:0;
+  height:100vh;
+  background:#0d1117;
+  font-family:"Courier New", monospace;
+  color:white;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:20px;
+  position:relative;
+}
+
+/* Hide music */
+audio { display:none; }
+
+/* Top message */
+.top-msg {
+  font-size:24px;
+  color:#ff7b72;
+  font-weight:bold;
+  text-align:center;
+  margin-top:10px;
+  z-index:2;
+}
+
+/* Flip image */
+.flip-box {
+  width:120px;
+  height:120px;
+  perspective:1000px;
+  margin:15px auto;
+  z-index:2;
+  position:relative;
+}
+.flip-inner {
+  width:100%;
+  height:100%;
+  transform-style:preserve-3d;
+  animation:flip 5s infinite linear;
+}
+.flip-inner img {
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  backface-visibility:hidden;
+  object-fit:cover;
+}
+@keyframes flip {
+  0% { transform: rotateY(0deg);}
+  50% { transform: rotateY(180deg);}
+  100% { transform: rotateY(360deg);}
+}
+
+/* Scrollable text */
+.wish {
+  font-size:16px;
+  color:#ff7b72;
+  line-height:1.6;
+  max-width:400px;
+  text-align:left;
+  margin:20px auto 80px auto;
+  overflow-y:auto;
+  max-height:300px;
+  white-space: pre-wrap;
+  z-index:2;
+  padding:0 5px;
+}
+
+/* Hide scrollbar */
+.wish::-webkit-scrollbar { display: none; }
+.wish { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Play button */
+.play-button {
+  position:absolute;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:10px 20px;
+  font-size:16px;
+  border-radius:20px;
+  background:#ff4d6d;
+  color:white;
+  border:none;
+  cursor:pointer;
+  z-index:2;
+}
+
+/* Confetti animation */
+.confetti {
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:red;
+  z-index:1;
+  opacity:0.9;
+  transform-origin:center;
+  border-radius:2px;
+}
+</style>
+</head>
+<body>
+
+<div class="top-msg">Happiest Birthday Nanaa..🎉</div>
+
+<div class="flip-box">
+  <div class="flip-inner">
+    <img src="image.jpeg" alt="Birthday Photo">
+  </div>
+</div>
+
+<div class="wish">
+Dear RK...❤️  
+Nijanga cheppalante,  
+nii peru first time vinnapudu  
+anthaga em anipinchaledu asalu pedhga pattinchukoledhu chepalante…  
+kaani rojulu gadiche kodhi, nitho matladuthunte  
+nii presence baga alavaatu ayipoyindi.  
+nii voice, nii way of talking,  
+chinna chinna reactions kuda  
+naaku teliyakundane nitho oka comfort zone ni create cheskunna.  
+Kodhi rojule kadha ani anukunnanu,  
+kaani konni rojulu chalu,  
+oka person important ga maradaniki.  
+Ippudu nuvvu naa roju lo oka part ayipoyavu,  
+naa decisions lo, naa navvullo, naa badhalo,  
+naa silence lo kuda nuvvu untunnav.  
+Sudden ga vachina nuvvu,  
+ippudu naa life lo permanent place dhakkinchukunnavu 💕  
+💓🫂  
+I LOVE UU NANALUU....💞  
+🤗❤️✨
+</div>
+
+<button class="play-button" onclick="document.getElementById('music').play()">Play Music ▶️</button>
+
+<audio id="music" loop>
+  <source src="music.mpeg" type="audio/mpeg">
+</audio>
+
+<script>
+// 🎉 Confetti effect for birthday party
+const colors = ["#ff4d6d","#ffb347","#fffd7f","#7aff72","#72f7ff","#ff69b4","#aaff00"];
+for(let i=0;i<100;i++){
+  const confetti = document.createElement("div");
+  confetti.className = "confetti";
+  confetti.style.background = colors[Math.floor(Math.random()*colors.length)];
+  confetti.style.left = Math.random()*100 + "vw";
+  confetti.style.top = Math.random()*-50 + "px";
+  confetti.style.width = confetti.style.height = (5 + Math.random()*8) + "px";
+  confetti.style.animation = `fall ${3 + Math.random()*3}s linear ${Math.random()*3}s infinite`;
+  confetti.style.transform = `rotate(${Math.random()*360}deg)`;
+  document.body.appendChild(confetti);
+}
+
+// Fall animation keyframes dynamically
+const style = document.createElement('style');
+style.innerHTML = `
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); opacity:1;}
+  100% { transform: translateY(110vh) rotate(360deg); opacity:0;}
+}`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
